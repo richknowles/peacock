@@ -2,7 +2,7 @@
   <img src="peacock_branding_1024x1024.png" alt="Peacock" width="320"/>
 </p>
 
-<h1 align="center">🦚 Peacock MCP Server</h1>
+<h1 align="center">🦚 Peacock MCP Server 🦚</h1>
 
 <p align="center">
   <strong>The AI agent platform that makes Playwright look slow.</strong>
