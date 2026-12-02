@@ -25,9 +25,9 @@ __version__ = VERSION
 PLATFORM = platform.system()
 
 try:
-    from mcp.server.fastmcp import FastMCP
-except ImportError:
-    print("ERROR: FastMCP not installed. Run: pip install fastmcp")
+    from fastmcp import FastMCP
+except ImportError as e:
+    print(e)
     exit(1)
 
 try:

@@ -66,4 +66,13 @@ echo ""
 echo "Then restart Claude Desktop."
 echo ""
 echo "🖥️  VM control: .venv/bin/pip install proxmoxer requests vncdotool"
+
+# Verify the server actually imports cleanly
+echo ""
+echo "🔍 Verifying install..."
+if ! .venv/bin/python3 -c "import peacock_server" 2>&1; then
+    echo "❌ Import check failed — fix the error above before launching."
+    exit 1
+fi
+echo "✅ Import check passed"
 echo "🦚 Watch it drive."

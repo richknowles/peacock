@@ -106,7 +106,7 @@ On Windows use `"python"` instead of `"python3"`. Logs at `~/.config/Claude/logs
 ## Dependencies
 
 ```
-fastmcp>=0.1.0          # MCP server framework
+fastmcp>=4.0.0          # MCP server framework
 websocket-client>=1.6.0 # Chrome CDP WebSocket
 requests>=2.31.0        # CDP HTTP + proxmoxer HTTP backend
 selenium>=4.15.0        # Firefox / Safari / Edge
