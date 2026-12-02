@@ -1,10 +1,10 @@
 #!/bin/bash
-# 🦚 PEACOCK INSTALLATION SCRIPT — macOS Edition — v1.1.2
+# 🦚 PEACOCK INSTALLATION SCRIPT — macOS Edition — v1.1.5
 # Built by Rich Knowles
 
 set -e
 
-echo "🦚 Installing Peacock MCP Server v1.1.2 for macOS..."
+echo "🦚 Installing Peacock MCP Server v1.1.5 for macOS..."
 
 # Python 3 check
 if ! command -v python3 &> /dev/null; then
@@ -35,7 +35,7 @@ echo "⚠️  To enable Safari browser control, run once:"
 echo "   sudo safaridriver --enable"
 
 echo ""
-echo "🎉 Peacock v1.1.2 installed on macOS!"
+echo "🎉 Peacock v1.1.5 installed on macOS!"
 echo ""
 echo "📝 Add this to ~/Library/Application Support/Claude/claude_desktop_config.json:"
 echo ""

@@ -1,9 +1,9 @@
-# 🦚 PEACOCK INSTALLATION SCRIPT — Windows — v1.1.2
+# 🦚 PEACOCK INSTALLATION SCRIPT — Windows — v1.1.5
 # Built by Rich Knowles
 # Run in PowerShell as Administrator: .\install_windows.ps1
 
 $ErrorActionPreference = "Stop"
-$VERSION = "1.1.2"
+$VERSION = "1.1.5"
 
 Write-Host "🦚 Installing Peacock MCP Server v$VERSION for Windows..." -ForegroundColor Cyan
 

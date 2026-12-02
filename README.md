@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/richknowles/peacock/releases"><img src="https://img.shields.io/badge/version-1.1.4-blueviolet?style=flat-square" alt="Version"></a>
+  <a href="https://github.com/richknowles/peacock/releases"><img src="https://img.shields.io/badge/version-1.1.5-blueviolet?style=flat-square" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey?style=flat-square" alt="Platform">
@@ -75,7 +75,7 @@ Peacock is a **Model Context Protocol (MCP) server** written in pure Python. It 
 | `read_file(path)` | Read a file; returns content with byte count |
 | `write_file(path, content, mode)` | Write (`w`) or append (`a`) to a file; creates parent dirs |
 | `list_directory(path, show_hidden)` | List directory contents with sizes |
-| `execute_command(command, cwd)` | Run a shell command; 30 s timeout, no shell injection |
+| `execute_command(command, cwd)` | Run one program directly (no shell); 30 s timeout. Use `bash -c "..."` for pipes/redirects |
 | `search_files(pattern, directory, max_results)` | Recursive glob search with pattern allowlist |
 | `get_file_info(path)` | Size, permissions, mtime, extension |
 
@@ -221,7 +221,7 @@ It looks like this (paths filled in by the installer):
 
 Expected output:
 ```
-🦚 PEACOCK MCP SERVER — v1.1.4 🦚
+🦚 PEACOCK MCP SERVER — v1.1.5 🦚
 Built by Rich Knowles
 🖥️  Platform: Darwin
 📁 Base directory: /Users/yourname
@@ -466,6 +466,15 @@ Always call `vm_status(vm_id)` first. If the VM is stopped, `vm_execute` will si
 ---
 
 # Changelog
+
+## v1.1.5
+- `execute_command` now detects unquoted shell operators (`|`, `&`, `;`, `>`, `<`, `$(`, `` ` ``, etc.) and returns a clear error instead of silently misbehaving — use `bash -c "..."` for shell features
+- Updated `execute_command` docstring: explicitly documents no-shell behaviour and the `bash -c` workaround
+- Fixed `test.sh` Test 3: was checking `import mcp.server.fastmcp`, now correctly checks `import fastmcp`
+- Added `test_execute_command.py` pytest suite for operator detection (6 reject cases, 4 allow cases)
+- Fixed `CLAUDE.md` Security Model: was describing the old `startswith()` check; now correctly documents `Path.relative_to()`
+- Corrected tool count in `CLAUDE.md`: 36 → 41 with accurate sub-group breakdown
+- Bumped `install_mac.sh` and `install_windows.ps1` to v1.1.5 (were still on v1.1.2)
 
 ## v1.1.4
 - Tightened `fastmcp` pin to `>=4.0.0,<5` — upper bound prevents the same class of breakage if fastmcp 5.x ships a rename
