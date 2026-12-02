@@ -468,9 +468,9 @@ Always call `vm_status(vm_id)` first. If the VM is stopped, `vm_execute` will si
 # Changelog
 
 ## v1.1.3
-- Fixed `fastmcp` import — `mcp` 2.x renamed `FastMCP` to `MCPServer`; Peacock now explicitly uses the `fastmcp` package (`fastmcp>=4.0.0`)
+- Fixed fresh-install breakage: `mcp` 2.x renamed `FastMCP` to `MCPServer`; a fresh venv today pulls `mcp 2.3.0` and the import fails. Peacock now explicitly uses the separate `fastmcp` package (`fastmcp>=4.0.0,<5`) which still exports `FastMCP`
 - `ImportError` now prints the actual exception instead of a static message — surfaces the real cause immediately
-- `requirements.txt` pinned to `fastmcp>=4.0.0` with full dependency list
+- `requirements.txt` pinned to `fastmcp>=4.0.0,<5` with upper bound to prevent the same class of break on fastmcp 5.x
 - `install.sh` now runs an import check at the end and exits non-zero on failure
 
 ## v1.1.2
