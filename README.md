@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="peacock_branding_1024x1024.png" alt="Peacock" width="320"/>
+  <img src="peacock-logo-img.png" alt="Peacock" width="320"/>
 </p>
 
 <h1 align="center">🦚 Peacock MCP Server 🦚</h1>
