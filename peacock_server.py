@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-🦚 PEACOCK MCP SERVER — v1.1.3
+🦚 PEACOCK MCP SERVER — v1.1.4
 Built by Rich Knowles
 
 Full-stack AI agent platform:
@@ -20,7 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Optional
 
-VERSION = "1.1.3"
+VERSION = "1.1.4"
 __version__ = VERSION
 PLATFORM = platform.system()
 

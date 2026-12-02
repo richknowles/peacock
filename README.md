@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/richknowles/peacock/releases"><img src="https://img.shields.io/badge/version-1.1.3-blueviolet?style=flat-square" alt="Version"></a>
+  <a href="https://github.com/richknowles/peacock/releases"><img src="https://img.shields.io/badge/version-1.1.4-blueviolet?style=flat-square" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey?style=flat-square" alt="Platform">
@@ -221,7 +221,7 @@ It looks like this (paths filled in by the installer):
 
 Expected output:
 ```
-🦚 PEACOCK MCP SERVER — v1.1.3 🦚
+🦚 PEACOCK MCP SERVER — v1.1.4 🦚
 Built by Rich Knowles
 🖥️  Platform: Darwin
 📁 Base directory: /Users/yourname
@@ -467,10 +467,14 @@ Always call `vm_status(vm_id)` first. If the VM is stopped, `vm_execute` will si
 
 # Changelog
 
+## v1.1.4
+- Tightened `fastmcp` pin to `>=4.0.0,<5` — upper bound prevents the same class of breakage if fastmcp 5.x ships a rename
+- Corrected v1.1.3 changelog: the mcp 2.x issue only affects fresh installs today, not existing installations
+
 ## v1.1.3
-- Fixed fresh-install breakage: `mcp` 2.x renamed `FastMCP` to `MCPServer`; a fresh venv today pulls `mcp 2.3.0` and the import fails. Peacock now explicitly uses the separate `fastmcp` package (`fastmcp>=4.0.0,<5`) which still exports `FastMCP`
+- Fixed fresh-install breakage: `mcp` 2.x renamed `FastMCP` to `MCPServer`; a fresh venv today pulls `mcp 2.3.0` and the import fails. Peacock now explicitly uses the separate `fastmcp` package (`fastmcp>=4.0.0`) which still exports `FastMCP`
 - `ImportError` now prints the actual exception instead of a static message — surfaces the real cause immediately
-- `requirements.txt` pinned to `fastmcp>=4.0.0,<5` with upper bound to prevent the same class of break on fastmcp 5.x
+- `requirements.txt` pinned to `fastmcp>=4.0.0` with full dependency list
 - `install.sh` now runs an import check at the end and exits non-zero on failure
 
 ## v1.1.2
