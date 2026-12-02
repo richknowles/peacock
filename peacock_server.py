@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-🦚 PEACOCK MCP SERVER — v1.1.4
+🦚 PEACOCK MCP SERVER — v1.1.5
 Built by Rich Knowles
 
 Full-stack AI agent platform:
@@ -20,7 +20,7 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Optional
 
-VERSION = "1.1.4"
+VERSION = "1.1.5"
 __version__ = VERSION
 PLATFORM = platform.system()
 
@@ -87,6 +87,36 @@ def _safe_err(e: Exception) -> str:
 
 # ── Glob pattern allowlist ────────────────────────────────────────────────────
 _GLOB_SAFE = re.compile(r"^[\w\-.*?\[\]{}]+$")
+
+
+# ── Shell operator detection ──────────────────────────────────────────────────
+_SHELL_OPS = frozenset(['|', '||', '&', '&&', ';', '<', '>', '>>', '<<'])
+
+
+def _detect_shell_operators(command: str) -> list[str]:
+    """Return unquoted shell operators found in command, empty list if none.
+
+    Uses shlex to respect quoting — operators inside quotes are allowed.
+    """
+    found: list[str] = []
+    try:
+        lex = shlex.shlex(command, posix=True, punctuation_chars=True)
+        lex.whitespace_split = False
+        prev: str | None = None
+        for token in lex:
+            if token in _SHELL_OPS and token not in found:
+                found.append(token)
+            if token == '`' and '`' not in found:
+                found.append('`')
+            if '$(' in token and '$(' not in found:
+                found.append('$(')
+            # $( tokenizes as bare '$' then '(' — catch the adjacency
+            if prev == '$' and token == '(' and '$(' not in found:
+                found.append('$(')
+            prev = token
+    except ValueError:
+        pass
+    return found
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -191,10 +221,15 @@ def list_directory(path: str = ".", show_hidden: bool = False) -> str:
 @mcp.tool()
 def execute_command(command: str, cwd: Optional[str] = None) -> str:
     """
-    Execute a shell command.
+    Execute a single program directly (no shell).
+
+    Runs exactly one program with its arguments — no shell interpretation.
+    Pipes (|), redirects (>, <), sequencing (;, &&, ||), background (&),
+    and variable/command expansion ($VAR, $(cmd), ~) are NOT supported.
+    For shell features, wrap explicitly: bash -c "ls | wc -l"
 
     Args:
-        command: Shell command to execute
+        command: Program and arguments (e.g. "ls -la /tmp")
         cwd: Working directory (default: home directory)
 
     Returns:
@@ -202,6 +237,14 @@ def execute_command(command: str, cwd: Optional[str] = None) -> str:
     """
     if err := _check_rate("execute_command"):
         return err
+    ops = _detect_shell_operators(command)
+    if ops:
+        op_list = ", ".join(ops)
+        return (
+            f"❌ Unquoted shell operator(s) detected: {op_list}\n"
+            f"execute_command runs one program without a shell. "
+            f'Wrap it: bash -c "..."'
+        )
     try:
         work_dir = _safe_path(cwd) if cwd else BASE_DIR
         args = shlex.split(command)

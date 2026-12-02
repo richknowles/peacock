@@ -5,3 +5,4 @@ selenium>=4.15.0
 webdriver-manager>=4.0.0
 proxmoxer>=2.0.0
 # vncdotool>=1.0.0      # VM screenshots (optional, install separately)
+pytest>=7.0.0           # test suite

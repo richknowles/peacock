@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Peacock is a Model Context Protocol (MCP) server that gives AI agents full filesystem access, cross-browser automation, and VM control — all from Python with no Node.js dependency. It is authored by **Rich Knowles**. All commits must be attributed to Rich Knowles only. Do not include "Claude", "Claude Code", or "Anthropic" in any commit messages, code comments, or documentation.
 
-Current version: **v1.1.4**
+Current version: **v1.1.5**
 
 ## Architecture
 
@@ -14,15 +14,18 @@ Three Python files form the complete server:
 
 | File | Role |
 |------|------|
-| `peacock_server.py` | Entry point. Registers all 36 MCP tools via `@mcp.tool()`. Imports `peacock_browser` and `peacock_vm` as `_browser` / `_vm`, falling back gracefully when optional deps are missing. |
+| `peacock_server.py` | Entry point. Registers all 41 MCP tools via `@mcp.tool()`. Imports `peacock_browser` and `peacock_vm` as `_browser` / `_vm`, falling back gracefully when optional deps are missing. |
 | `peacock_browser.py` | Browser automation. Chrome via CDP (attaches to a running instance — zero launch latency). Firefox, Safari, Edge via Selenium. Bookmark management via direct Chrome JSON file manipulation. |
 | `peacock_vm.py` | Proxmox VE integration via `proxmoxer`. VM list/start/stop/status, QEMU Guest Agent command execution, VNC screenshot via `vncdotool`. |
 
-### Tool Groups (36 total)
+### Tool Groups (41 total)
 
 - **Filesystem (6):** `read_file`, `write_file`, `list_directory`, `execute_command`, `search_files`, `get_file_info`
-- **Browser (18):** `browser_open`, `browser_navigate`, `browser_new_tab`, `browser_close_tab`, `browser_screenshot`, `browser_click`, `browser_type`, `browser_get_content`, `browser_get_text`, `browser_scroll`, `browser_execute_js`, `browser_wait_for`, `browser_list_tabs`, `browser_list_sessions`, `browser_close`, `browser_bookmark_add`, `browser_bookmark_group`
-- **VM / Proxmox (9):** `vm_connect`, `vm_list`, `vm_status`, `vm_start`, `vm_stop`, `vm_screenshot`, `vm_execute`, `vm_browser_open`, `vm_list_connections`, `vm_disconnect`
+- **Browser CDP (15):** `browser_open`, `browser_navigate`, `browser_new_tab`, `browser_close_tab`, `browser_screenshot`, `browser_click`, `browser_type`, `browser_get_content`, `browser_get_text`, `browser_scroll`, `browser_execute_js`, `browser_wait_for`, `browser_list_tabs`, `browser_list_sessions`, `browser_close`
+- **Browser Bookmarks & Tab Groups (3):** `browser_bookmark_add`, `browser_bookmark_group`, `browser_open_tab_group`
+- **Browser Remote & SSH (2):** `browser_setup_ssh_tunnel`, `browser_close_ssh_tunnel`
+- **Mac-Specific (2):** `mac_safari_open_and_bookmark`, `mac_chrome_open_and_bookmark`
+- **VM / Proxmox (10):** `vm_connect`, `vm_list`, `vm_status`, `vm_start`, `vm_stop`, `vm_screenshot`, `vm_execute`, `vm_browser_open`, `vm_list_connections`, `vm_disconnect`
 - **Scheduling (3):** `schedule_task`, `list_scheduled_tasks`, `remove_scheduled_task`
 
 ### Chrome CDP vs Selenium
@@ -37,7 +40,7 @@ Firefox, Safari, Edge always use Selenium. `webdriver-manager` handles driver do
 
 ### Security Model
 
-All filesystem tools enforce `str(resolved_path).startswith(str(Path.home()))`. Change `BASE_DIR` at the top of `peacock_server.py` to expand or restrict scope.
+All filesystem tools resolve paths with `_safe_path()`, which calls `Path.relative_to(BASE_DIR)` — raises `ValueError` on any escape attempt, immune to string-prefix bypass and symlink chains. Change `BASE_DIR` at the top of `peacock_server.py` to expand or restrict scope.
 
 ## Commands
 

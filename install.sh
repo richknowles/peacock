@@ -1,5 +1,5 @@
 #!/bin/bash
-# 🦚 PEACOCK INSTALLATION SCRIPT — Linux / macOS — v1.1.4
+# 🦚 PEACOCK INSTALLATION SCRIPT — Linux / macOS — v1.1.5
 # Built by Rich Knowles
 
 set -e
@@ -11,7 +11,7 @@ if [ "$PLATFORM" = "Darwin" ]; then
     exec "$(dirname "$0")/install_mac.sh"
 fi
 
-echo "🦚 Installing Peacock MCP Server v1.1.4 for Linux..."
+echo "🦚 Installing Peacock MCP Server v1.1.5 for Linux..."
 
 # Python 3 check
 if ! command -v python3 &> /dev/null; then
@@ -52,7 +52,7 @@ PYTHON_PATH="$(pwd)/.venv/bin/python3"
 SERVER_PATH="$(pwd)/peacock_server.py"
 
 echo ""
-echo "🎉 Peacock v1.1.4 installed!"
+echo "🎉 Peacock v1.1.5 installed!"
 echo ""
 echo "📝 Add this to ~/.config/Claude/claude_desktop_config.json:"
 echo ""

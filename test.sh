@@ -27,7 +27,7 @@ fi
 # Test 3: Check if fastmcp is installed
 echo ""
 echo "Test 3: Checking fastmcp installation..."
-if python3 -c "import mcp.server.fastmcp" 2>/dev/null; then
+if python3 -c "import fastmcp" 2>/dev/null; then
     echo "✅ fastmcp is installed"
 else
     echo "❌ fastmcp not installed"
