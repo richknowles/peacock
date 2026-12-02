@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/richknowles/peacock/releases"><img src="https://img.shields.io/badge/version-1.1.2-blueviolet?style=flat-square" alt="Version"></a>
+  <a href="https://github.com/richknowles/peacock/releases"><img src="https://img.shields.io/badge/version-1.1.3-blueviolet?style=flat-square" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License"></a>
   <img src="https://img.shields.io/badge/python-3.10%2B-blue?style=flat-square" alt="Python">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-lightgrey?style=flat-square" alt="Platform">
@@ -216,7 +216,7 @@ It looks like this (paths filled in by the installer):
 
 Expected output:
 ```
-🦚 PEACOCK MCP SERVER — v1.1.2 🦚
+🦚 PEACOCK MCP SERVER — v1.1.3 🦚
 Built by Rich Knowles
 🖥️  Platform: Darwin
 📁 Base directory: /Users/yourname

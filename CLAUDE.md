@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Peacock is a Model Context Protocol (MCP) server that gives AI agents full filesystem access, cross-browser automation, and VM control — all from Python with no Node.js dependency. It is authored by **Rich Knowles**. All commits must be attributed to Rich Knowles only. Do not include "Claude", "Claude Code", or "Anthropic" in any commit messages, code comments, or documentation.
 
-Current version: **v1.1.2**
+Current version: **v1.1.3**
 
 ## Architecture
 
