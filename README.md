@@ -1,11 +1,16 @@
 <p align="center">
+  🎄 &nbsp; ❄️ &nbsp; 🎁 &nbsp; ❄️ &nbsp; 🎄
+</p>
+
+<p align="center">
   <img src="peacock_branding_1024x1024.png" alt="Peacock" width="320"/>
 </p>
 
 <h1 align="center">🦚 Peacock MCP Server 🦚</h1>
 
 <p align="center">
-  <strong>The AI agent platform that makes Playwright look slow.</strong>
+  <strong>The AI agent platform that makes Playwright look slow.</strong><br>
+  <em>❄️ Happy Holidays from the Peacock — still faster than Playwright in a Santa hat. 🎅</em>
 </p>
 
 <p align="center">
@@ -258,6 +263,8 @@ Inside each guest VM, install and start `qemu-guest-agent` for `vm_execute` to w
 
 **`ModuleNotFoundError: No module named 'mcp'`** — Re-run the installer. The `.venv` may not have been activated.
 
+**`ImportError: cannot import name 'FastMCP' from 'mcp'`** — The `mcp` 2.x package renamed `FastMCP` to `MCPServer`. Peacock uses the separate `fastmcp` package which still exports `FastMCP`. Run `pip install "fastmcp>=4.0.0"` inside the `.venv`, or re-run the installer to get a clean environment.
+
 **`Permission denied` on the server script** — `chmod +x peacock_server.py`
 
 **Claude Desktop doesn't see Peacock** — Check the JSON syntax is valid, restart Claude Desktop fully, and check logs at `~/.config/Claude/logs/` (Linux) or `~/Library/Logs/Claude/` (macOS).
@@ -455,6 +462,23 @@ Always call `vm_status(vm_id)` first. If the VM is stopped, `vm_execute` will si
 
 **Screenshot → read the result path → open it.**
 `browser_screenshot` saves to `~/peacock_screenshot_<timestamp>.png` by default. Pass a specific `save_path` if you need a predictable location for follow-up `read_file` calls.
+
+---
+
+# Changelog
+
+## v1.1.3
+- Fixed `fastmcp` import — `mcp` 2.x renamed `FastMCP` to `MCPServer`; Peacock now explicitly uses the `fastmcp` package (`fastmcp>=4.0.0`)
+- `ImportError` now prints the actual exception instead of a static message — surfaces the real cause immediately
+- `requirements.txt` pinned to `fastmcp>=4.0.0` with full dependency list
+- `install.sh` now runs an import check at the end and exits non-zero on failure
+
+## v1.1.2
+- Security hardening: path traversal, symlink escape, command injection, TOCTOU, glob DoS, rate limiting, write mode allowlist, home path redaction in errors
+- 41 MCP tools across filesystem, browser, VM, and scheduling
+- Chrome CDP-first attach — zero launch latency, real cookies and extensions
+- Cross-machine browser control via SSH tunnel and AppleScript
+- Proxmox VE VM control: start/stop, guest execute, VNC screenshot
 
 ---
 
